@@ -84,7 +84,59 @@ const sign = new THREE.Mesh(
 sign.position.set(0, 5.3, -5.3);
 scene.add(sign);
 
-const keys = {};
+const mobileControls = document.createElement('div');
+
+mobileControls.style.cssText = `
+  position:fixed;
+  bottom:65px;
+  right:20px;
+  z-index:10;
+  display:grid;
+  grid-template-columns:55px 55px 55px;
+  gap:7px;
+`;
+
+const directions = [
+  ['', '', 'w'],
+  ['a', '', 'd'],
+  ['', 's', '']
+];
+
+directions.forEach(row => {
+  row.forEach(direction => {
+    const button = document.createElement('button');
+
+    button.textContent = direction.toUpperCase() || '';
+
+    button.style.cssText = `
+      width:55px;
+      height:48px;
+      background:#b78a36;
+      color:#111;
+      border:1px solid #f0d18a;
+      border-radius:10px;
+      font-size:20px;
+      font-weight:bold;
+    `;
+
+    if (direction) {
+      button.addEventListener('pointerdown', e => {
+        e.preventDefault();
+        keys[direction] = true;
+      });
+
+      ['pointerup', 'pointerleave', 'pointercancel'].forEach(event => {
+        button.addEventListener(event, () => {
+          keys[direction] = false;
+        });
+      });
+    }
+
+    mobileControls.appendChild(button);
+  });
+});
+
+app.appendChild(mobileControls);const keys = {};
 window.addEventListener('keydown', e => keys[e.key.toLowerCase()] = true);
 window.addEventListener('keyup', e => keys[e.key.toLowerCase()] = false);
 
