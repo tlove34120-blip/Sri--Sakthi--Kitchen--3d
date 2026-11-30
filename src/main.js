@@ -136,7 +136,174 @@ directions.forEach(row => {
   });
 });
 
-app.appendChild(mobileControls);const keys = {};
+// OPEN DINING HALL
+building.visible = false;
+
+const wallMaterial = new THREE.MeshStandardMaterial({
+  color: '#211a12',
+  roughness: 0.8
+});
+
+function addBox(w, h, d, x, y, z, material) {
+  const mesh = new THREE.Mesh(
+    new THREE.BoxGeometry(w, h, d),
+    material
+  );
+  mesh.position.set(x, y, z);
+  scene.add(mesh);
+  return mesh;
+}
+
+// Dining hall walls and roof
+addBox(0.3, 6, 5, -5.8, 3, -8, wallMaterial);
+addBox(0.3, 6, 5, 5.8, 3, -8, wallMaterial);
+addBox(12, 0.3, 5, 0, 6, -8, gold);
+addBox(12, 6, 0.3, 0, 3, -10.5, wallMaterial);
+
+// Furniture materials
+const wood = new THREE.MeshStandardMaterial({
+  color: '#633b20',
+  roughness: 0.4
+});
+
+const chairGold = new THREE.MeshStandardMaterial({
+  color: '#c69a43',
+  metalness: 0.7,
+  roughness: 0.3
+});
+
+// Dining table
+function createTable(x, z) {
+  addBox(2, 0.15, 1.3, x, 1.6, z, wood);
+
+  for (const dx of [-0.8, 0.8]) {
+    for (const dz of [-0.5, 0.5]) {
+      addBox(0.12, 1.5, 0.12,
+        x + dx, 0.8, z + dz, chairGold);
+    }
+  }
+}
+
+// Dining chairs
+function createChair(x, z) {
+  addBox(0.8, 0.15, 0.8, x, 0.9, z, wood);
+  addBox(0.8, 0.9, 0.12, x, 1.35, z + 0.35, chairGold);
+
+  for (const dx of [-0.3, 0.3]) {
+    addBox(0.1, 0.9, 0.1,
+      x + dx, 0.45, z, chairGold);
+  }
+}
+
+// Four dining tables
+const tablePositions = [
+  [-3, -7],
+  [3, -7],
+  [-3, -9],
+  [3, -9]
+];
+
+tablePositions.forEach(([x, z]) => {
+  createTable(x, z);
+  createChair(x, z + 1.4);
+  createChair(x, z - 1.4);
+});
+
+// Ceiling lights
+for (const x of [-3, 0, 3]) {
+  const lamp = new THREE.PointLight(
+    0xffc66b, 18, 9
+  );
+  lamp.position.set(x, 5.3, -8);
+  scene.add(lamp);
+
+  addBox(0.6, 0.12, 0.6,
+    x, 5.7, -8, chairGold);
+}
+// OPEN DINING HALL
+building.visible = false;
+
+const wallMaterial = new THREE.MeshStandardMaterial({
+  color: '#211a12',
+  roughness: 0.8
+});
+
+function addBox(w, h, d, x, y, z, material) {
+  const mesh = new THREE.Mesh(
+    new THREE.BoxGeometry(w, h, d),
+    material
+  );
+  mesh.position.set(x, y, z);
+  scene.add(mesh);
+  return mesh;
+}
+
+// Dining hall walls and roof
+addBox(0.3, 6, 5, -5.8, 3, -8, wallMaterial);
+addBox(0.3, 6, 5, 5.8, 3, -8, wallMaterial);
+addBox(12, 0.3, 5, 0, 6, -8, gold);
+addBox(12, 6, 0.3, 0, 3, -10.5, wallMaterial);
+
+// Furniture materials
+const wood = new THREE.MeshStandardMaterial({
+  color: '#633b20',
+  roughness: 0.4
+});
+
+const chairGold = new THREE.MeshStandardMaterial({
+  color: '#c69a43',
+  metalness: 0.7,
+  roughness: 0.3
+});
+
+// Dining table
+function createTable(x, z) {
+  addBox(2, 0.15, 1.3, x, 1.6, z, wood);
+
+  for (const dx of [-0.8, 0.8]) {
+    for (const dz of [-0.5, 0.5]) {
+      addBox(0.12, 1.5, 0.12,
+        x + dx, 0.8, z + dz, chairGold);
+    }
+  }
+}
+
+// Dining chairs
+function createChair(x, z) {
+  addBox(0.8, 0.15, 0.8, x, 0.9, z, wood);
+  addBox(0.8, 0.9, 0.12, x, 1.35, z + 0.35, chairGold);
+
+  for (const dx of [-0.3, 0.3]) {
+    addBox(0.1, 0.9, 0.1,
+      x + dx, 0.45, z, chairGold);
+  }
+}
+
+// Four dining tables
+const tablePositions = [
+  [-3, -7],
+  [3, -7],
+  [-3, -9],
+  [3, -9]
+];
+
+tablePositions.forEach(([x, z]) => {
+  createTable(x, z);
+  createChair(x, z + 1.4);
+  createChair(x, z - 1.4);
+});
+
+// Ceiling lights
+for (const x of [-3, 0, 3]) {
+  const lamp = new THREE.PointLight(
+    0xffc66b, 18, 9
+  );
+  lamp.position.set(x, 5.3, -8);
+  scene.add(lamp);
+
+  addBox(0.6, 0.12, 0.6,
+    x, 5.7, -8, chairGold);
+}app.appendChild(mobileControls);const keys = {};
 window.addEventListener('keydown', e => keys[e.key.toLowerCase()] = true);
 window.addEventListener('keyup', e => keys[e.key.toLowerCase()] = false);
 
