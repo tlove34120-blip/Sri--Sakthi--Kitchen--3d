@@ -69,7 +69,12 @@ entrance.position.set(0, 2.3, -5.4);
 scene.add(entrance);
 
 const glass = new THREE.Mesh(
-  new THREE.BoxGeometry(2.5, 4, 0.12),
+  let doorOpen = false;
+
+function animateDoor() {
+  const target = doorOpen ? 1.5 : 0;
+  glass.position.x += (target - glass.position.x) * 0.08;
+}new THREE.BoxGeometry(2.5, 4, 0.12),
   new THREE.MeshPhysicalMaterial({
     color: '#6c9b9b', roughness: 0.1,
     transmission: 0.3, transparent: true, opacity: 0.7
@@ -465,7 +470,13 @@ window.addEventListener('keydown', e => keys[e.key.toLowerCase()] = true);
 window.addEventListener('keyup', e => keys[e.key.toLowerCase()] = false);
 
 function animate(walk();
-updateCameraLook();
+animateDoor();
+
+if (Math.abs(camera.position.z + 5) < 3) {
+  doorOpen = true;
+} else {
+  doorOpen = false;
+}updateCameraLook();
 renderer.render(scene, camera);) {
   requestAnimationFrame(animate);
 
