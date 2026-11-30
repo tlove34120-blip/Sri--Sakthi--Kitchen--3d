@@ -368,11 +368,105 @@ const buffetLight = new THREE.PointLight(
 );
 buffetLight.position.set(0, 4, -4);
 scene.add(buffetLight);
-const keys = {};
+// DAY / SUNSET / NIGHT MODES
+
+const lightingPanel = document.createElement('div');
+
+lightingPanel.style.cssText = `
+  position:fixed;
+  top:20px;
+  right:15px;
+  z-index:15;
+  display:flex;
+  flex-direction:column;
+  gap:8px;
+`;
+
+const modes = [
+  { name: '☀️ DAY', bg: '#87b9d9', fog: '#87b9d9', intensity: 2 },
+  { name: '🌅 SUNSET', bg: '#572c38', fog: '#572c38', intensity: 1.5 },
+  { name: '🌙 NIGHT', bg: '#090914', fog: '#090914', intensity: 0.7 }
+];
+
+modes.forEach(mode => {
+  const button = document.createElement('button');
+  button.textContent = mode.name;
+
+  button.style.cssText = `
+    padding:10px 15px;
+    background:#b78a36;
+    color:#100d08;
+    border:1px solid #f0d18a;
+    border-radius:6px;
+    font-weight:bold;
+    cursor:pointer;
+  `;
+
+  button.addEventListener('click', () => {
+    scene.background.set(mode.bg);
+    scene.fog.color.set(mode.fog);
+    ambient.intensity = mode.intensity;
+    goldLight.intensity = mode.intensity * 30;
+  });
+
+  lightingPanel.appendChild(button);
+});
+
+app.appendChild(lightingPanel);// FIRST PERSON CAMERA LOOK
+
+let cameraYaw = 0;
+let cameraPitch = 0;
+
+let isDragging = false;
+let previousX = 0;
+let previousY = 0;
+
+renderer.domElement.style.touchAction = 'none';
+
+renderer.domElement.addEventListener('pointerdown', (e) => {
+  isDragging = true;
+  previousX = e.clientX;
+  previousY = e.clientY;
+  renderer.domElement.setPointerCapture(e.pointerId);
+});
+
+renderer.domElement.addEventListener('pointerup', () => {
+  isDragging = false;
+});
+
+renderer.domElement.addEventListener('pointercancel', () => {
+  isDragging = false;
+});
+
+renderer.domElement.addEventListener('pointermove', (e) => {
+  if (!isDragging) return;
+
+  const dx = e.clientX - previousX;
+  const dy = e.clientY - previousY;
+
+  cameraYaw -= dx * 0.004;
+  cameraPitch -= dy * 0.004;
+
+  cameraPitch = THREE.MathUtils.clamp(
+    cameraPitch, -1.1, 1.1
+  );
+
+  previousX = e.clientX;
+  previousY = e.clientY;
+});
+
+// Update camera direction
+function updateCameraLook() {
+  camera.rotation.order = 'YXZ';
+  camera.rotation.y = cameraYaw;
+  camera.rotation.x = cameraPitch;
+}const keys = {};
 window.addEventListener('keydown', e => keys[e.key.toLowerCase()] = true);
 window.addEventListener('keyup', e => keys[e.key.toLowerCase()] = false);
 
-function animate() {
+function animate(walk();
+updateCameraLook();
+renderer.render(scene, camera);) {
   requestAnimationFrame(animate);
 
   const speed = 0.08;
