@@ -303,7 +303,72 @@ for (const x of [-3, 0, 3]) {
 
   addBox(0.6, 0.12, 0.6,
     x, 5.7, -8, chairGold);
-}app.appendChild(mobileControls);const keys = {};
+}app.appendChild(mobileControls);
+// SOUTH INDIAN FOOD DISPLAY
+
+const foodGold = new THREE.MeshStandardMaterial({
+  color: '#d6a94f',
+  metalness: 0.65,
+  roughness: 0.3
+});
+
+const foodWhite = new THREE.MeshStandardMaterial({
+  color: '#f4e8cf',
+  roughness: 0.7
+});
+
+const foodGreen = new THREE.MeshStandardMaterial({
+  color: '#286b35'
+});
+
+const foodRed = new THREE.MeshStandardMaterial({
+  color: '#a52d18'
+});
+
+// Buffet counter
+addBox(8, 1.3, 1.5, 0, 1, -4, wood);
+addBox(8.2, 0.12, 1.7, 0, 1.72, -4, foodGold);
+
+// Food plate helper
+function createFood(x, z, color, radius) {
+  const plate = new THREE.Mesh(
+    new THREE.CylinderGeometry(radius, radius, 0.08, 32),
+    foodWhite
+  );
+  plate.position.set(x, 1.85, z);
+  scene.add(plate);
+
+  const food = new THREE.Mesh(
+    new THREE.SphereGeometry(radius * 0.55, 20, 20),
+    new THREE.MeshStandardMaterial({ color })
+  );
+  food.position.set(x, 1.98, z);
+  food.scale.y = 0.35;
+  scene.add(food);
+}
+
+// South Indian food plates
+createFood(-3, -4, '#e9d6a5', 0.55);
+createFood(-1.5, -4, '#d8a13c', 0.55);
+createFood(0, -4, '#a94b25', 0.55);
+createFood(1.5, -4, '#f0e3c3', 0.55);
+createFood(3, -4, '#39833c', 0.55);
+
+// Banana leaf
+const leaf = new THREE.Mesh(
+  new THREE.BoxGeometry(1.5, 0.04, 0.8),
+  foodGreen
+);
+leaf.position.set(0, 0.08, 2);
+scene.add(leaf);
+
+// Premium serving lights
+const buffetLight = new THREE.PointLight(
+  0xffbd62, 25, 12
+);
+buffetLight.position.set(0, 4, -4);
+scene.add(buffetLight);
+const keys = {};
 window.addEventListener('keydown', e => keys[e.key.toLowerCase()] = true);
 window.addEventListener('keyup', e => keys[e.key.toLowerCase()] = false);
 
