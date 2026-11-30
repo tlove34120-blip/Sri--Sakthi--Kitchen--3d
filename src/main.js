@@ -465,7 +465,39 @@ function updateCameraLook() {
   camera.rotation.order = 'YXZ';
   camera.rotation.y = cameraYaw;
   camera.rotation.x = cameraPitch;
-}const keys = {};
+}
+// WHATSAPP CATERING BOOKING
+
+const bookingButton = document.createElement('button');
+
+bookingButton.textContent = '💬 BOOK CATERING';
+
+bookingButton.style.cssText = `
+  position:fixed;
+  bottom:20px;
+  left:20px;
+  z-index:20;
+  padding:15px 22px;
+  background:linear-gradient(135deg,#d9b45d,#a77b2e);
+  color:#080808;
+  border:1px solid #ffe0a0;
+  border-radius:8px;
+  font-weight:bold;
+  cursor:pointer;
+`;
+
+bookingButton.onclick = () => {
+  const message = encodeURIComponent(
+    'Hello Sri Sakthi Kitchen, I would like to get a catering quotation.'
+  );
+
+  window.open(
+    'https://wa.me/916369243501text=' + message,
+    '_blank'
+  );
+};
+
+app.appendChild(bookingButton);const keys = {};
 window.addEventListener('keydown', e => keys[e.key.toLowerCase()] = true);
 window.addEventListener('keyup', e => keys[e.key.toLowerCase()] = false);
 
