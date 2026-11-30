@@ -497,7 +497,88 @@ bookingButton.onclick = () => {
   );
 };
 
-app.appendChild(bookingButton);const keys = {};
+app.appendChild(bookingButton);// PREMIUM FOOD MENU
+
+const menuPanel = document.createElement('div');
+
+menuPanel.style.cssText = `
+  position:fixed;
+  top:20px;
+  left:15px;
+  z-index:20;
+  background:rgba(10,10,10,.92);
+  border:1px solid #c69a43;
+  border-radius:10px;
+  padding:15px;
+  color:#f4d28b;
+  max-width:220px;
+  font-size:13px;
+  line-height:2;
+`;
+
+menuPanel.innerHTML = `
+  <h3 style="color:#e5bd69">SRI SAKTHI MENU</h3>
+  <p>🍚 South Indian Meals</p>
+  <p>🥞 Dosa & Idli</p>
+  <p>🍛 Traditional Veg Meals</p>
+  <p>🍗 Catering Specials</p>
+  <p>🎉 Wedding Catering</p>
+  <p>🏢 Corporate Catering</p>
+`;
+
+app.appendChild(menuPanel);// ABOUT US SECTION
+// CONTACT EMAIL
+
+const contactButton = document.createElement('button');
+
+contactButton.textContent = '✉ CONTACT US';
+
+contactButton.style.cssText = `
+  position:fixed;
+  bottom:20px;
+  right:15px;
+  z-index:20;
+  padding:14px 18px;
+  background:#b78a36;
+  color:#080808;
+  border:1px solid #f0d18a;
+  border-radius:8px;
+  font-weight:bold;
+`;
+
+contactButton.onclick = () => {
+  window.location.href =
+    'mailto:srisakthikitchen@gmail.com';
+};
+
+app.appendChild(contactButton);
+const aboutPanel = document.createElement('div');
+
+aboutPanel.style.cssText = `
+  position:fixed;
+  bottom:85px;
+  left:15px;
+  z-index:20;
+  max-width:280px;
+  padding:16px;
+  background:rgba(10,10,10,.94);
+  border:1px solid #c69a43;
+  border-radius:10px;
+  color:#fff;
+  font-size:13px;
+  line-height:1.7;
+`;
+
+aboutPanel.innerHTML = `
+  <h2 style="color:#e2bd6c">SRI SAKTHI KITCHEN</h2>
+  <p>Authentic South Indian Catering</p>
+  <p>Homemade Taste • Best Quality</p>
+  <p>Wedding & Corporate Catering</p>
+  <p>Serving Perundurai, Erode</p>
+  <p>Fresh Food | Quality Service</p>
+`;
+
+app.appendChild(aboutPanel);const keys = {};
 window.addEventListener('keydown', e => keys[e.key.toLowerCase()] = true);
 window.addEventListener('keyup', e => keys[e.key.toLowerCase()] = false);
 
