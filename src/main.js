@@ -226,28 +226,6 @@ for (const x of [-3, 0, 3]) {
     x, 5.7, -8, chairGold);
 }
 // OPEN DINING HALL
-building.visible = false;
-
-const wallMaterial = new THREE.MeshStandardMaterial({
-  color: '#211a12',
-  roughness: 0.8
-});
-
-function addBox(w, h, d, x, y, z, material) {
-  const mesh = new THREE.Mesh(
-    new THREE.BoxGeometry(w, h, d),
-    material
-  );
-  mesh.position.set(x, y, z);
-  scene.add(mesh);
-  return mesh;
-}
-
-// Dining hall walls and roof
-addBox(0.3, 6, 5, -5.8, 3, -8, wallMaterial);
-addBox(0.3, 6, 5, 5.8, 3, -8, wallMaterial);
-addBox(12, 0.3, 5, 0, 6, -8, gold);
-addBox(12, 6, 0.3, 0, 3, -10.5, wallMaterial);
 
 // Furniture materials
 const wood = new THREE.MeshStandardMaterial({
