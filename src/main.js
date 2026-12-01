@@ -69,12 +69,7 @@ entrance.position.set(0, 2.3, -5.4);
 scene.add(entrance);
 
 const glass = new THREE.Mesh(
-  let doorOpen = false;
-
-function animateDoor() {
-  const target = doorOpen ? 1.5 : 0;
-  glass.position.x += (target - glass.position.x) * 0.08;
-}new THREE.BoxGeometry(2.5, 4, 0.12),
+new THREE.BoxGeometry(2.5, 4, 0.12),
   new THREE.MeshPhysicalMaterial({
     color: '#6c9b9b', roughness: 0.1,
     transmission: 0.3, transparent: true, opacity: 0.7
@@ -82,7 +77,12 @@ function animateDoor() {
 );
 glass.position.set(0, 2.2, -5.25);
 scene.add(glass);
+let doorOpen = false;
 
+function animateDoor() {
+    const target = doorOpen ? 1.5 : 0;
+    glass.position.x += (target - glass.position.x) * 0.08;
+}
 const sign = new THREE.Mesh(
   new THREE.BoxGeometry(6, 1.2, 0.2), gold
 );
