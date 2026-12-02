@@ -525,12 +525,51 @@ aboutPanel.innerHTML = `
   <p>Fresh Food | Quality Service</p>
 `;
 
-app.appendChild(aboutPanel);const keys = {};
-window.addEventListener('keydown', e => keys[e.key.toLowerCase()] = true);
-window.addEventListener('keyup', e => keys[e.key.toLowerCase()] = false);
+app.appendChild(aboutPanel);
+
+const keys = {};
+
+window.addEventListener('keydown', e => {
+  keys[e.key.toLowerCase()] = true;
+});
+
+window.addEventListener('keyup', e => {
+  keys[e.key.toLowerCase()] = false;
+});
 
 function animate() {
-animateDoor();
+  requestAnimationFrame(animate);
+
+  const speed = 0.08;
+
+  if (keys.w || keys.arrowup) camera.position.z -= speed;
+  if (keys.s || keys.arrowdown) camera.position.z += speed;
+  if (keys.a || keys.arrowleft) camera.position.x -= speed;
+  if (keys.d || keys.arrowright) camera.position.x += speed;
+
+  camera.position.x = THREE.MathUtils.clamp(camera.position.x, -10, 10);
+  camera.position.z = THREE.MathUtils.clamp(camera.position.z, -18, 15);
+
+  animateDoor();
+
+  if (Math.abs(camera.position.z + 5) < 3) {
+    doorOpen = true;
+  } else {
+    doorOpen = false;
+  }
+
+  updateCameraLook();
+  renderer.render(scene, camera);
+}
+
+animate();
+
+window.addEventListener('resize', () => {
+  camera.aspect = window.innerWidth / window.innerHeight;
+  camera.updateProjectionMatrix();
+  renderer.setSize(window.innerWidth, window.innerHeight);
+});
+
 
 if (Math.abs(camera.position.z + 5) < 3) {
   doorOpen = true;
@@ -549,7 +588,7 @@ renderer.render(scene, camera);
   camera.position.x = THREE.MathUtils.clamp(camera.position.x, -10, 10);
   camera.position.z = THREE.MathUtils.clamp(camera.position.z, -18, 15);
 
-  renderer.render(scene, camera);
+  render(scene, camera);
 }
 animate();
 
