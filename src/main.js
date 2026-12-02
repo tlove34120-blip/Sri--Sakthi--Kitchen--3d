@@ -252,26 +252,6 @@ function createChair(x, z) {
 }
 
 // Four dining tables
-const tablePositions = [
-  [-3, -7],
-  [3, -7],
-  [-3, -9],
-  [3, -9]
-];
-
-tablePositions.forEach(([x, z]) => {
-  createTable(x, z);
-  createChair(x, z + 1.4);
-  createChair(x, z - 1.4);
-});
-
-// Ceiling lights
-for (const x of [-3, 0, 3]) {
-  const lamp = new THREE.PointLight(
-    0xffc66b, 18, 9
-  );
-  lamp.position.set(x, 5.3, -8);
-  scene.add(lamp);
 
   addBox(0.6, 0.12, 0.6,
     x, 5.7, -8, chairGold);
@@ -549,7 +529,7 @@ app.appendChild(aboutPanel);const keys = {};
 window.addEventListener('keydown', e => keys[e.key.toLowerCase()] = true);
 window.addEventListener('keyup', e => keys[e.key.toLowerCase()] = false);
 
-function animate(walk();
+function animate() {
 animateDoor();
 
 if (Math.abs(camera.position.z + 5) < 3) {
@@ -557,7 +537,7 @@ if (Math.abs(camera.position.z + 5) < 3) {
 } else {
   doorOpen = false;
 }updateCameraLook();
-renderer.render(scene, camera);) {
+renderer.render(scene, camera);
   requestAnimationFrame(animate);
 
   const speed = 0.08;
