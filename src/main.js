@@ -227,17 +227,6 @@ for (const x of [-3, 0, 3]) {
 }
 // OPEN DINING HALL
 
-// Furniture materials
-const wood = new THREE.MeshStandardMaterial({
-  color: '#633b20',
-  roughness: 0.4
-});
-
-const chairGold = new THREE.MeshStandardMaterial({
-  color: '#c69a43',
-  metalness: 0.7,
-  roughness: 0.3
-});
 
 // Dining table
 function createTable(x, z) {
