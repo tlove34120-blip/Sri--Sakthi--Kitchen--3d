@@ -68,15 +68,21 @@ const entrance = new THREE.Mesh(
 entrance.position.set(0, 2.3, -5.4);
 scene.add(entrance);
 
+
 const glass = new THREE.Mesh(
-new THREE.BoxGeometry(2.5, 4, 0.12),
+  new THREE.BoxGeometry(2.5, 4, 0.12),
   new THREE.MeshPhysicalMaterial({
-    color: '#6c9b9b', roughness: 0.1,
-    transmission: 0.3, transparent: true, opacity: 0.7
+    color: '#6c9b9b',
+    roughness: 0.1,
+    transmission: 0.3,
+    transparent: true,
+    opacity: 0.7
   })
 );
-glass.position.set(0, 2.2, -5.25);
+
+glass.position.set(0, 2.3, -5.2);
 scene.add(glass);
+
 let doorOpen = false;
 
 function animateDoor() {
