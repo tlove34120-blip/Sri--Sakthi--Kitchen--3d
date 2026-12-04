@@ -255,7 +255,7 @@ function createChair(x, z) {
 
   addBox(0.6, 0.12, 0.6,
     x, 5.7, -8, chairGold);
-}app.appendChild(mobileControls);
+app.appendChild(mobileControls);
 // SOUTH INDIAN FOOD DISPLAY
 
 const foodGold = new THREE.MeshStandardMaterial({
