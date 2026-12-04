@@ -571,29 +571,4 @@ window.addEventListener('resize', () => {
 });
 
 
-if (Math.abs(camera.position.z + 5) < 3) {
-  doorOpen = true;
-} else {
-  doorOpen = false;
-}updateCameraLook();
-renderer.render(scene, camera);
-  requestAnimationFrame(animate);
 
-  const speed = 0.08;
-  if (keys.w || keys.arrowup) camera.position.z -= speed;
-  if (keys.s || keys.arrowdown) camera.position.z += speed;
-  if (keys.a || keys.arrowleft) camera.position.x -= speed;
-  if (keys.d || keys.arrowright) camera.position.x += speed;
-
-  camera.position.x = THREE.MathUtils.clamp(camera.position.x, -10, 10);
-  camera.position.z = THREE.MathUtils.clamp(camera.position.z, -18, 15);
-
-  render(scene, camera);
-}
-animate();
-
-window.addEventListener('resize', () => {
-  camera.aspect = window.innerWidth / window.innerHeight;
-  camera.updateProjectionMatrix();
-  renderer.setSize(window.innerWidth, window.innerHeight);
-});
