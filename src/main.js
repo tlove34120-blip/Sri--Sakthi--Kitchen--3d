@@ -228,33 +228,7 @@ for (const x of [-3, 0, 3]) {
 // OPEN DINING HALL
 
 
-// Dining table
-function createTable(x, z) {
-  addBox(2, 0.15, 1.3, x, 1.6, z, wood);
 
-  for (const dx of [-0.8, 0.8]) {
-    for (const dz of [-0.5, 0.5]) {
-      addBox(0.12, 1.5, 0.12,
-        x + dx, 0.8, z + dz, chairGold);
-    }
-  }
-}
-
-// Dining chairs
-function createChair(x, z) {
-  addBox(0.8, 0.15, 0.8, x, 0.9, z, wood);
-  addBox(0.8, 0.9, 0.12, x, 1.35, z + 0.35, chairGold);
-
-  for (const dx of [-0.3, 0.3]) {
-    addBox(0.1, 0.9, 0.1,
-      x + dx, 0.45, z, chairGold);
-  }
-}
-
-// Four dining tables
-
-  addBox(0.6, 0.12, 0.6,
-    x, 5.7, -8, chairGold);
 app.appendChild(mobileControls);
 // SOUTH INDIAN FOOD DISPLAY
 
