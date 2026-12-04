@@ -1,5 +1,10 @@
+
 import './style.css';
 import * as THREE from 'three';
+
+// ========================================
+// 1. APP & WELCOME SCREEN
+// ========================================
 
 const app = document.querySelector('#app');
 
@@ -22,52 +27,96 @@ welcome.querySelector('button').addEventListener('click', () => {
   welcome.classList.add('hidden');
 });
 
+// ========================================
+// 2. THREE.JS SCENE & CAMERA
+// ========================================
+
 const scene = new THREE.Scene();
 scene.background = new THREE.Color('#090909');
 scene.fog = new THREE.Fog('#090909', 15, 65);
 
 const camera = new THREE.PerspectiveCamera(
-  75, window.innerWidth / window.innerHeight, 0.1, 1000
+  75,
+  window.innerWidth / window.innerHeight,
+  0.1,
+  1000
 );
+
 camera.position.set(0, 2, 8);
 
-const renderer = new THREE.WebGLRenderer({ antialias: true });
+const renderer = new THREE.WebGLRenderer({
+  antialias: true
+});
+
 renderer.setSize(window.innerWidth, window.innerHeight);
 renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
 renderer.shadowMap.enabled = true;
 renderer.toneMapping = THREE.ACESFilmicToneMapping;
+
 app.appendChild(renderer.domElement);
 
-scene.add(new THREE.HemisphereLight(0xffffff, 0x222222, 2));
+// ========================================
+// 3. LIGHTING
+// ========================================
 
-const light = new THREE.PointLight(0xffc766, 50, 30);
-light.position.set(0, 6, 4);
-scene.add(light);
+const ambient = new THREE.HemisphereLight(
+  0xffffff,
+  0x222222,
+  2
+);
+
+scene.add(ambient);
+
+const goldLight = new THREE.PointLight(
+  0xffc766,
+  50,
+  30
+);
+
+goldLight.position.set(0, 6, 4);
+scene.add(goldLight);
+
+// ========================================
+// 4. MATERIALS & BUILDING
+// ========================================
 
 const ground = new THREE.Mesh(
   new THREE.PlaneGeometry(100, 100),
-  new THREE.MeshStandardMaterial({ color: '#171717' })
+  new THREE.MeshStandardMaterial({
+    color: '#171717'
+  })
 );
+
 ground.rotation.x = -Math.PI / 2;
 scene.add(ground);
 
 const building = new THREE.Mesh(
   new THREE.BoxGeometry(12, 6, 5),
-  new THREE.MeshStandardMaterial({ color: '#171717' })
+  new THREE.MeshStandardMaterial({
+    color: '#171717'
+  })
 );
+
 building.position.set(0, 3, -8);
 scene.add(building);
 
 const gold = new THREE.MeshStandardMaterial({
-  color: '#c69a43', metalness: 0.8, roughness: 0.25
+  color: '#c69a43',
+  metalness: 0.8,
+  roughness: 0.25
 });
 
 const entrance = new THREE.Mesh(
-  new THREE.BoxGeometry(3, 4.5, 0.25), gold
+  new THREE.BoxGeometry(3, 4.5, 0.25),
+  gold
 );
+
 entrance.position.set(0, 2.3, -5.4);
 scene.add(entrance);
 
+// ========================================
+// 5. GLASS DOOR ANIMATION
+// ========================================
 
 const glass = new THREE.Mesh(
   new THREE.BoxGeometry(2.5, 4, 0.12),
@@ -86,14 +135,29 @@ scene.add(glass);
 let doorOpen = false;
 
 function animateDoor() {
-    const target = doorOpen ? 1.5 : 0;
-    glass.position.x += (target - glass.position.x) * 0.08;
+  const target = doorOpen ? 1.5 : 0;
+
+  glass.position.x +=
+    (target - glass.position.x) * 0.08;
 }
+
+// ========================================
+// 6. GOLD SIGNBOARD
+// ========================================
+
 const sign = new THREE.Mesh(
-  new THREE.BoxGeometry(6, 1.2, 0.2), gold
+  new THREE.BoxGeometry(6, 1.2, 0.2),
+  gold
 );
+
 sign.position.set(0, 5.3, -5.3);
 scene.add(sign);
+
+// ========================================
+// 7. MOBILE MOVEMENT CONTROLS
+// ========================================
+
+const keys = {};
 
 const mobileControls = document.createElement('div');
 
@@ -136,7 +200,11 @@ directions.forEach(row => {
         keys[direction] = true;
       });
 
-      ['pointerup', 'pointerleave', 'pointercancel'].forEach(event => {
+      [
+        'pointerup',
+        'pointerleave',
+        'pointercancel'
+      ].forEach(event => {
         button.addEventListener(event, () => {
           keys[direction] = false;
         });
@@ -147,7 +215,10 @@ directions.forEach(row => {
   });
 });
 
-// OPEN DINING HALL
+// ========================================
+// 8. OPEN DINING HALL
+// ========================================
+
 building.visible = false;
 
 const wallMaterial = new THREE.MeshStandardMaterial({
@@ -160,18 +231,24 @@ function addBox(w, h, d, x, y, z, material) {
     new THREE.BoxGeometry(w, h, d),
     material
   );
+
   mesh.position.set(x, y, z);
   scene.add(mesh);
+
   return mesh;
 }
 
 // Dining hall walls and roof
+
 addBox(0.3, 6, 5, -5.8, 3, -8, wallMaterial);
 addBox(0.3, 6, 5, 5.8, 3, -8, wallMaterial);
 addBox(12, 0.3, 5, 0, 6, -8, gold);
 addBox(12, 6, 0.3, 0, 3, -10.5, wallMaterial);
 
-// Furniture materials
+// ========================================
+// 9. DINING FURNITURE
+// ========================================
+
 const wood = new THREE.MeshStandardMaterial({
   color: '#633b20',
   roughness: 0.4
@@ -184,29 +261,43 @@ const chairGold = new THREE.MeshStandardMaterial({
 });
 
 // Dining table
+
 function createTable(x, z) {
   addBox(2, 0.15, 1.3, x, 1.6, z, wood);
 
   for (const dx of [-0.8, 0.8]) {
     for (const dz of [-0.5, 0.5]) {
-      addBox(0.12, 1.5, 0.12,
-        x + dx, 0.8, z + dz, chairGold);
+      addBox(
+        0.12, 1.5, 0.12,
+        x + dx, 0.8, z + dz,
+        chairGold
+      );
     }
   }
 }
 
 // Dining chairs
+
 function createChair(x, z) {
   addBox(0.8, 0.15, 0.8, x, 0.9, z, wood);
-  addBox(0.8, 0.9, 0.12, x, 1.35, z + 0.35, chairGold);
+
+  addBox(
+    0.8, 0.9, 0.12,
+    x, 1.35, z + 0.35,
+    chairGold
+  );
 
   for (const dx of [-0.3, 0.3]) {
-    addBox(0.1, 0.9, 0.1,
-      x + dx, 0.45, z, chairGold);
+    addBox(
+      0.1, 0.9, 0.1,
+      x + dx, 0.45, z,
+      chairGold
+    );
   }
 }
 
 // Four dining tables
+
 const tablePositions = [
   [-3, -7],
   [3, -7],
@@ -221,22 +312,29 @@ tablePositions.forEach(([x, z]) => {
 });
 
 // Ceiling lights
+
 for (const x of [-3, 0, 3]) {
   const lamp = new THREE.PointLight(
-    0xffc66b, 18, 9
+    0xffc66b,
+    18,
+    9
   );
+
   lamp.position.set(x, 5.3, -8);
   scene.add(lamp);
 
-  addBox(0.6, 0.12, 0.6,
-    x, 5.7, -8, chairGold);
+  addBox(
+    0.6, 0.12, 0.6,
+    x, 5.7, -8,
+    chairGold
+  );
 }
-// OPEN DINING HALL
-
-
 
 app.appendChild(mobileControls);
-// SOUTH INDIAN FOOD DISPLAY
+
+// ========================================
+// 10. SOUTH INDIAN FOOD DISPLAY
+// ========================================
 
 const foodGold = new THREE.MeshStandardMaterial({
   color: '#d6a94f',
@@ -258,28 +356,44 @@ const foodRed = new THREE.MeshStandardMaterial({
 });
 
 // Buffet counter
+
 addBox(8, 1.3, 1.5, 0, 1, -4, wood);
 addBox(8.2, 0.12, 1.7, 0, 1.72, -4, foodGold);
 
 // Food plate helper
+
 function createFood(x, z, color, radius) {
   const plate = new THREE.Mesh(
-    new THREE.CylinderGeometry(radius, radius, 0.08, 32),
+    new THREE.CylinderGeometry(
+      radius,
+      radius,
+      0.08,
+      32
+    ),
     foodWhite
   );
+
   plate.position.set(x, 1.85, z);
   scene.add(plate);
 
   const food = new THREE.Mesh(
-    new THREE.SphereGeometry(radius * 0.55, 20, 20),
-    new THREE.MeshStandardMaterial({ color })
+    new THREE.SphereGeometry(
+      radius * 0.55,
+      20,
+      20
+    ),
+    new THREE.MeshStandardMaterial({
+      color
+    })
   );
+
   food.position.set(x, 1.98, z);
   food.scale.y = 0.35;
   scene.add(food);
 }
 
 // South Indian food plates
+
 createFood(-3, -4, '#e9d6a5', 0.55);
 createFood(-1.5, -4, '#d8a13c', 0.55);
 createFood(0, -4, '#a94b25', 0.55);
@@ -287,20 +401,29 @@ createFood(1.5, -4, '#f0e3c3', 0.55);
 createFood(3, -4, '#39833c', 0.55);
 
 // Banana leaf
+
 const leaf = new THREE.Mesh(
   new THREE.BoxGeometry(1.5, 0.04, 0.8),
   foodGreen
 );
+
 leaf.position.set(0, 0.08, 2);
 scene.add(leaf);
 
 // Premium serving lights
+
 const buffetLight = new THREE.PointLight(
-  0xffbd62, 25, 12
+  0xffbd62,
+  25,
+  12
 );
+
 buffetLight.position.set(0, 4, -4);
 scene.add(buffetLight);
-// DAY / SUNSET / NIGHT MODES
+
+// ========================================
+// 11. DAY / SUNSET / NIGHT MODES
+// ========================================
 
 const lightingPanel = document.createElement('div');
 
@@ -315,13 +438,29 @@ lightingPanel.style.cssText = `
 `;
 
 const modes = [
-  { name: '☀️ DAY', bg: '#87b9d9', fog: '#87b9d9', intensity: 2 },
-  { name: '🌅 SUNSET', bg: '#572c38', fog: '#572c38', intensity: 1.5 },
-  { name: '🌙 NIGHT', bg: '#090914', fog: '#090914', intensity: 0.7 }
+  {
+    name: '☀️ DAY',
+    bg: '#87b9d9',
+    fog: '#87b9d9',
+    intensity: 2
+  },
+  {
+    name: '🌅 SUNSET',
+    bg: '#572c38',
+    fog: '#572c38',
+    intensity: 1.5
+  },
+  {
+    name: '🌙 NIGHT',
+    bg: '#090914',
+    fog: '#090914',
+    intensity: 0.7
+  }
 ];
 
 modes.forEach(mode => {
   const button = document.createElement('button');
+
   button.textContent = mode.name;
 
   button.style.cssText = `
@@ -337,6 +476,7 @@ modes.forEach(mode => {
   button.addEventListener('click', () => {
     scene.background.set(mode.bg);
     scene.fog.color.set(mode.fog);
+
     ambient.intensity = mode.intensity;
     goldLight.intensity = mode.intensity * 30;
   });
@@ -344,7 +484,11 @@ modes.forEach(mode => {
   lightingPanel.appendChild(button);
 });
 
-app.appendChild(lightingPanel);// FIRST PERSON CAMERA LOOK
+app.appendChild(lightingPanel);
+
+// ========================================
+// 12. FIRST PERSON CAMERA LOOK
+// ========================================
 
 let cameraYaw = 0;
 let cameraPitch = 0;
@@ -355,10 +499,12 @@ let previousY = 0;
 
 renderer.domElement.style.touchAction = 'none';
 
-renderer.domElement.addEventListener('pointerdown', (e) => {
+renderer.domElement.addEventListener('pointerdown', e => {
   isDragging = true;
+
   previousX = e.clientX;
   previousY = e.clientY;
+
   renderer.domElement.setPointerCapture(e.pointerId);
 });
 
@@ -370,7 +516,7 @@ renderer.domElement.addEventListener('pointercancel', () => {
   isDragging = false;
 });
 
-renderer.domElement.addEventListener('pointermove', (e) => {
+renderer.domElement.addEventListener('pointermove', e => {
   if (!isDragging) return;
 
   const dx = e.clientX - previousX;
@@ -380,7 +526,9 @@ renderer.domElement.addEventListener('pointermove', (e) => {
   cameraPitch -= dy * 0.004;
 
   cameraPitch = THREE.MathUtils.clamp(
-    cameraPitch, -1.1, 1.1
+    cameraPitch,
+    -1.1,
+    1.1
   );
 
   previousX = e.clientX;
@@ -388,12 +536,16 @@ renderer.domElement.addEventListener('pointermove', (e) => {
 });
 
 // Update camera direction
+
 function updateCameraLook() {
   camera.rotation.order = 'YXZ';
   camera.rotation.y = cameraYaw;
   camera.rotation.x = cameraPitch;
 }
-// WHATSAPP CATERING BOOKING
+
+// ========================================
+// 13. WHATSAPP CATERING BOOKING
+// ========================================
 
 const bookingButton = document.createElement('button');
 
@@ -419,12 +571,16 @@ bookingButton.onclick = () => {
   );
 
   window.open(
-    'https://wa.me/916369243501text=' + message,
+    'https://wa.me/916369243501?text=' + message,
     '_blank'
   );
 };
 
-app.appendChild(bookingButton);// PREMIUM FOOD MENU
+app.appendChild(bookingButton);
+
+// ========================================
+// 14. PREMIUM FOOD MENU
+// ========================================
 
 const menuPanel = document.createElement('div');
 
@@ -453,8 +609,11 @@ menuPanel.innerHTML = `
   <p>🏢 Corporate Catering</p>
 `;
 
-app.appendChild(menuPanel);// ABOUT US SECTION
-// CONTACT EMAIL
+app.appendChild(menuPanel);
+
+// ========================================
+// 15. CONTACT EMAIL
+// ========================================
 
 const contactButton = document.createElement('button');
 
@@ -479,6 +638,11 @@ contactButton.onclick = () => {
 };
 
 app.appendChild(contactButton);
+
+// ========================================
+// 16. ABOUT US SECTION
+// ========================================
+
 const aboutPanel = document.createElement('div');
 
 aboutPanel.style.cssText = `
@@ -507,7 +671,9 @@ aboutPanel.innerHTML = `
 
 app.appendChild(aboutPanel);
 
-const keys = {};
+// ========================================
+// 17. KEYBOARD MOVEMENT
+// ========================================
 
 window.addEventListener('keydown', e => {
   keys[e.key.toLowerCase()] = true;
@@ -517,20 +683,42 @@ window.addEventListener('keyup', e => {
   keys[e.key.toLowerCase()] = false;
 });
 
+// ========================================
+// 18. MAIN ANIMATION LOOP
+// ========================================
+
 function animate() {
   requestAnimationFrame(animate);
 
   const speed = 0.08;
 
-  if (keys.w || keys.arrowup) camera.position.z -= speed;
-  if (keys.s || keys.arrowdown) camera.position.z += speed;
-  if (keys.a || keys.arrowleft) camera.position.x -= speed;
-  if (keys.d || keys.arrowright) camera.position.x += speed;
+  if (keys.w || keys.arrowup) {
+    camera.position.z -= speed;
+  }
 
-  camera.position.x = THREE.MathUtils.clamp(camera.position.x, -10, 10);
-  camera.position.z = THREE.MathUtils.clamp(camera.position.z, -18, 15);
+  if (keys.s || keys.arrowdown) {
+    camera.position.z += speed;
+  }
 
-  animateDoor();
+  if (keys.a || keys.arrowleft) {
+    camera.position.x -= speed;
+  }
+
+  if (keys.d || keys.arrowright) {
+    camera.position.x += speed;
+  }
+
+  camera.position.x = THREE.MathUtils.clamp(
+    camera.position.x,
+    -10,
+    10
+  );
+
+  camera.position.z = THREE.MathUtils.clamp(
+    camera.position.z,
+    -18,
+    15
+  );
 
   if (Math.abs(camera.position.z + 5) < 3) {
     doorOpen = true;
@@ -538,17 +726,26 @@ function animate() {
     doorOpen = false;
   }
 
+  animateDoor();
   updateCameraLook();
+
   renderer.render(scene, camera);
 }
 
 animate();
 
+// ========================================
+// 19. RESPONSIVE WINDOW RESIZE
+// ========================================
+
 window.addEventListener('resize', () => {
-  camera.aspect = window.innerWidth / window.innerHeight;
+  camera.aspect =
+    window.innerWidth / window.innerHeight;
+
   camera.updateProjectionMatrix();
-  renderer.setSize(window.innerWidth, window.innerHeight);
+
+  renderer.setSize(
+    window.innerWidth,
+    window.innerHeight
+  );
 });
-
-
-
