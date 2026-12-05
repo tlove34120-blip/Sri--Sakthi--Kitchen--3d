@@ -1,13 +1,34 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#080808" />
-  <title>Sri Sakthi Kitchen | 3D Experience</title>
-</head>
-<body>
-  <div id="app"></div>
-  <script type="module" src="/src/main.js"></script>
-</body>
-</html>
+
+menuPanel.innerHTML = `
+  <h3 style="color:#e5bd69">SRI SAKTHI MENU</h3>
+  <p style="font-size:11px;color:#c9a75d">TAP A DISH TO EXPLORE</p>
+
+  <button class="dish-option" data-dish="South Indian Meals">🍚 South Indian Meals</button>
+  <button class="dish-option" data-dish="Dosa & Idli">🥞 Dosa & Idli</button>
+  <button class="dish-option" data-dish="Traditional Veg Meals">🍛 Traditional Veg Meals</button>
+  <button class="dish-option" data-dish="Catering Specials">🍗 Catering Specials</button>
+  <button class="dish-option" data-dish="Wedding Catering">🎉 Wedding Catering</button>
+  <button class="dish-option" data-dish="Corporate Catering">🏢 Corporate Catering</button>
+`;
+
+const dishStyle = document.createElement('style');
+dishStyle.textContent = `
+  .dish-option {
+    display:block;
+    width:100%;
+    text-align:left;
+    padding:7px 5px;
+    margin:3px 0;
+    border:0;
+    border-radius:5px;
+    background:transparent;
+    color:#f5dfb0;
+    font-size:13px;
+    cursor:pointer;
+  }
+  .dish-option:hover {
+    background:#8b642c;
+    color:white;
+  }
+`;
+document.head.appendChild(dishStyle);
