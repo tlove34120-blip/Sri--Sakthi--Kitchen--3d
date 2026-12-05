@@ -132,6 +132,39 @@ const glass = new THREE.Mesh(
 glass.position.set(0, 2.3, -5.2);
 scene.add(glass);
 
+// PREMIUM GLASS DOOR BRANDING
+const brandCanvas = document.createElement('canvas');
+brandCanvas.width = 1024;
+brandCanvas.height = 256;
+
+const brandContext = brandCanvas.getContext('2d');
+brandContext.clearRect(0, 0, 1024, 256);
+
+brandContext.textAlign = 'center';
+brandContext.textBaseline = 'middle';
+brandContext.font = 'bold 76px Georgia';
+brandContext.shadowColor = '#d6a94f';
+brandContext.shadowBlur = 18;
+brandContext.fillStyle = '#f5d58a';
+
+brandContext.fillText('SRI SAKTHI KITCHEN', 512, 128);
+
+const brandTexture = new THREE.CanvasTexture(brandCanvas);
+brandTexture.colorSpace = THREE.SRGBColorSpace;
+
+const glassBrand = new THREE.Mesh(
+  new THREE.PlaneGeometry(2.25, 0.56),
+  new THREE.MeshBasicMaterial({
+    map: brandTexture,
+    transparent: true,
+    depthWrite: false,
+    side: THREE.DoubleSide
+  })
+);
+
+glassBrand.position.set(0, 1.15, 0.08);
+glass.add(glassBrand);
+
 let doorOpen = false;
 
 function animateDoor() {
