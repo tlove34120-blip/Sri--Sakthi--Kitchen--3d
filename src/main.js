@@ -644,6 +644,90 @@ menuPanel.innerHTML = `
 
 app.appendChild(menuPanel);
 
+// DISH DETAILS POPUP
+const dishDetails = {
+  'South Indian Meals': 'A delicious South Indian meal experience with traditional flavours and fresh accompaniments.',
+  'Dosa & Idli': 'A selection of South Indian breakfast favourites.',
+  'Traditional Veg Meals': 'Traditional vegetarian dishes prepared with fresh ingredients.',
+  'Catering Specials': 'Special food arrangements for family functions and celebrations.',
+  'Wedding Catering': 'Catering arrangements for weddings and special occasions.',
+  'Corporate Catering': 'Professional food service for office meetings and corporate events.'
+};
+
+const dishPopup = document.createElement('div');
+
+dishPopup.style.cssText = `
+  display:none;
+  position:fixed;
+  inset:0;
+  z-index:100;
+  background:rgba(0,0,0,0.85);
+  align-items:center;
+  justify-content:center;
+  padding:20px;
+`;
+
+dishPopup.innerHTML = `
+  <div style="
+    width:100%;
+    max-width:380px;
+    padding:28px;
+    background:#1b1009;
+    border:2px solid #c69a43;
+    border-radius:15px;
+    color:#f5dfb0;
+    text-align:center;
+    box-shadow:0 0 35px rgba(198,154,67,.3);
+  ">
+    <div id="dish-title" style="
+      font-size:23px;
+      font-weight:bold;
+      color:#e8c477;
+      margin-bottom:18px;
+    "></div>
+
+    <div id="dish-description" style="
+      font-size:15px;
+      line-height:1.8;
+      margin-bottom:24px;
+    "></div>
+
+    <button id="dish-close" style="
+      padding:12px 28px;
+      background:#c69a43;
+      border:0;
+      border-radius:7px;
+      font-weight:bold;
+      cursor:pointer;
+    ">CLOSE</button>
+  </div>
+`;
+
+app.appendChild(dishPopup);
+
+menuPanel.addEventListener('click', (event) => {
+  const button = event.target.closest('.dish-option');
+  if (!button) return;
+
+  const dish = button.dataset.dish;
+
+  dishPopup.querySelector('#dish-title').textContent = dish;
+  dishPopup.querySelector('#dish-description').textContent =
+    dishDetails[dish] || 'Contact us for more details.';
+
+  dishPopup.style.display = 'flex';
+});
+
+dishPopup.querySelector('#dish-close').addEventListener('click', () => {
+  dishPopup.style.display = 'none';
+});
+
+dishPopup.addEventListener('click', (event) => {
+  if (event.target === dishPopup) {
+    dishPopup.style.display = 'none';
+  }
+});
+
 // ========================================
 // 15. CONTACT EMAIL
 // ========================================
